@@ -1,14 +1,406 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Basic Page</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Harit Krishan — Embedded Systems & AI</title>
+  <meta name="description" content="Portfolio of Harit Krishan — Embedded Systems Engineer and M.AI candidate. Projects across ESP‑IDF, RTOS, STM32, ROS2, Python, and deep learning." />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Harit Krishan — Embedded Systems & AI" />
+  <meta property="og:description" content="Embedded Systems Engineer & M.AI candidate. Selected projects in robotics, firmware, and applied AI." />
+  <meta property="og:image" content="/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="/favicon.ico" />
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --panel: #0f141a;
+      --text: #e6edf3;
+      --muted: #9fb0c0;
+      --brand: #53b1fd;
+      --brand-2: #7cd4fd;
+      --accent: #34d399;
+      --border: #1f2937;
+      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+    :root[data-theme="light"] {
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --text: #0b1220;
+      --muted: #475569;
+      --brand: #2563eb;
+      --brand-2: #60a5fa;
+      --accent: #059669;
+      --border: #e5e7eb;
+      --shadow: 0 10px 30px rgba(2,6,23,0.08);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    .chip { display: inline-flex; gap: .5rem; align-items: center; border: 1px solid var(--border); padding: .35rem .6rem; border-radius: 999px; font-size: .875rem; color: var(--muted); }
+    .chip svg { width: 16px; height: 16px; opacity: .8; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50; backdrop-filter: saturate(1.2) blur(8px);
+      background: color-mix(in srgb, var(--bg), transparent 35%);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between; height: 64px;
+    }
+    .brand { display: flex; align-items: center; gap: .6rem; font-weight: 700; }
+    .brand .logo { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: var(--shadow); }
+    nav ul { list-style: none; display: flex; gap: 1rem; margin: 0; padding: 0; }
+    nav a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: .95rem; }
+    nav a:hover, nav a:focus { color: var(--text); }
+    .nav-cta { display: flex; align-items: center; gap: .6rem; }
+    .btn { border: 1px solid var(--border); padding: .55rem .85rem; border-radius: 12px; text-decoration: none; color: var(--text); font-weight: 700; }
+    .btn:hover { border-color: color-mix(in srgb, var(--text), transparent 70%); }
+    .btn.primary { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #081018; border: none; }
+    .btn.primary:hover { filter: brightness(1.05); }
+
+    /* Hero */
+    .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 2rem; padding: 64px 0 32px; align-items: center; }
+    .hero h1 { font-size: clamp(2rem, 3.5vw + 1rem, 3.5rem); line-height: 1.15; margin: 0 0 .5rem; }
+    .hero p { font-size: clamp(1rem, .7vw + .9rem, 1.25rem); color: var(--muted); margin: 0 0 1.25rem; }
+    .hero .cta { display: flex; gap: .75rem; flex-wrap: wrap; }
+    .hero-card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 1rem; box-shadow: var(--shadow); display: grid; gap: .75rem; }
+    .kpis { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .75rem; }
+    .kpi { background: color-mix(in srgb, var(--panel), transparent 40%); border: 1px solid var(--border); border-radius: 12px; padding: .8rem; text-align: center; }
+    .kpi .num { font-weight: 900; font-size: 1.25rem; }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 1rem; gap: 1rem; }
+    .section-head h2 { font-size: clamp(1.25rem, 1.4vw + 1rem, 2rem); margin: 0; }
+    .muted { color: var(--muted); }
+
+    /* Skills */
+    .skills { display: flex; flex-wrap: wrap; gap: .6rem; }
+
+    /* Projects */
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 1rem; box-shadow: var(--shadow); display: grid; gap: .6rem; }
+    .card h3 { margin: 0; font-size: 1.1rem; }
+    .meta { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .card .links { display: flex; gap: .75rem; margin-top: .25rem; }
+
+    /* Timeline */
+    .timeline { position: relative; display: grid; gap: 1rem; }
+    .item { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 1rem; box-shadow: var(--shadow); }
+    .item h3 { margin: 0 0 .25rem; font-size: 1.05rem; }
+    .item .where { color: var(--muted); font-weight: 600; }
+
+    /* Contact */
+    .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .contact .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 1rem; box-shadow: var(--shadow); }
+    .socials { display: flex; flex-wrap: wrap; gap: .6rem; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--border); color: var(--muted); padding: 24px 0 56px; }
+
+    /* Utilities */
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .contact { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 650px) {
+      nav ul { display: none; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
+  <a class="sr-only" href="#main">Skip to main content</a>
 
-    <h1>Hello, World!</h1>
-    <p>Portfolio webpage coming soon ;)</p>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <span>Harit&nbsp;Krishan</span>
+      </div>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-cta">
+        <button id="themeToggle" class="btn" aria-label="Toggle theme">🌙</button>
+        <a class="btn primary" href="/resume.pdf" target="_blank" rel="noopener">Download Résumé</a>
+      </div>
+    </div>
+  </header>
 
+  <main id="main" class="container">
+    <!-- Hero -->
+    <section class="hero" aria-label="Intro">
+      <div>
+        <div class="chip" aria-hidden="true">
+          <!-- chip icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><path d="M9 3v6M15 3v6M9 15v6M15 15v6M3 9h6M15 9h6M3 15h6M15 15h6"/></svg>
+          Embedded Systems • AI
+        </div>
+        <h1>Building reliable firmware & intelligent systems</h1>
+        <p>
+          I’m <strong>Harit</strong>, an <strong>Embedded Systems Engineer</strong> and <strong>Master of AI student @ Monash University</strong> in Melbourne.
+          I ship low‑level code, integrate sensors/actuators, and explore applied ML—from perception to control.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="#projects">See my projects</a>
+          <a class="btn" href="mailto:haritkrishan176@gmail.com">Email me</a>
+          <a class="btn" href="https://github.com/robokrishan" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <div class="kpis" style="margin-top:1rem">
+          <div class="kpi"><div class="num" id="kpiYears">6+</div><div class="muted">years building systems</div></div>
+          <div class="kpi"><div class="num">10+</div><div class="muted">hardware projects</div></div>
+          <div class="kpi"><div class="num">8+</div><div class="muted">AI/ML mini‑projects</div></div>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Tech Snapshot">
+        <div class="section-head"><h2 style="margin:0">Tech Snapshot</h2><span class="muted">what I use a lot</span></div>
+        <div class="skills" id="skills">
+          <!-- skills inserted by JS -->
+        </div>
+      </aside>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" aria-label="Projects">
+      <div class="section-head">
+        <h2>Selected Projects</h2>
+        <span class="muted">Robotics • Firmware • Applied AI</span>
+      </div>
+      <div class="grid" id="projectsGrid"><!-- cards via JS --></div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" aria-label="Experience">
+      <div class="section-head">
+        <h2>Experience</h2>
+        <span class="muted">recent roles</span>
+      </div>
+      <div class="timeline" id="xp"><!-- items via JS --></div>
+    </section>
+
+    <!-- About -->
+    <section id="about" aria-label="About">
+      <div class="section-head">
+        <h2>About</h2>
+        <span class="muted">who I am</span>
+      </div>
+      <div class="item">
+        <p>
+          I love building things that <em>work in the real world</em>—from battery‑powered devices and custom PCBs to control software and
+          ML‑assisted autonomy. My current interests include real‑time perception for small robots/aircraft, sensor fusion, and dependable
+          embedded software.
+        </p>
+        <p class="muted" style="margin:0">Currently in Melbourne, Australia • Open to internship/grad roles.</p>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" aria-label="Contact">
+      <div class="section-head">
+        <h2>Get in touch</h2>
+        <span class="muted">hire me • collaborate • say hi</span>
+      </div>
+      <div class="contact">
+        <div class="panel">
+          <h3 style="margin-top:0">Message</h3>
+          <p>Want to work together or have a question? Shoot me an email.</p>
+          <p><a class="btn primary" href="mailto:haritkrishan176@gmail.com">haritkrishan176@gmail.com</a></p>
+        </div>
+        <div class="panel">
+          <h3 style="margin-top:0">Elsewhere</h3>
+          <div class="socials">
+            <a class="chip" href="https://github.com/robokrishan" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+            <a class="chip" href="https://www.linkedin.com/in/harit-krishan" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
+            <a class="chip" href="/HaritKrishan_CV.pdf" aria-label="Résumé">Résumé (PDF)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <small>© <span id="year"></span> Harit Krishan. Built with plain HTML/CSS/JS. Deployed on Vercel. Last updated <span id="updated"></span>.</small>
+    </div>
+  </footer>
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json" id="ld">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Harit Krishan",
+    "jobTitle": "Embedded Systems Engineer & M.AI Candidate",
+    "affiliation": {"@type": "CollegeOrUniversity", "name": "Monash University"},
+    "address": {"@type": "PostalAddress", "addressLocality": "Melbourne", "addressCountry": "AU"},
+    "sameAs": [
+      "https://github.com/robokrishan",
+      "https://www.linkedin.com/in/harit-krishan"
+    ],
+    "url": "https://haritkrishan.com"
+  }
+  </script>
+
+  <script>
+    // --------- Theme toggle ---------
+    (function initTheme(){
+      const root = document.documentElement;
+      const saved = localStorage.getItem('theme');
+      if (saved) root.setAttribute('data-theme', saved);
+      // Default to dark if system prefers dark
+      if (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+        root.setAttribute('data-theme', 'light');
+      }
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        const current = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        root.setAttribute('data-theme', current);
+        localStorage.setItem('theme', current);
+      });
+    })();
+
+    // --------- Dynamic bits ---------
+    const skills = [
+      'C/C++','ESP‑IDF','FreeRTOS','ESP32','I2C/SPI/UART','BLE/USB CDC','ROS2','Python','OpenCV','PyTorch','Linux','Git','CI/CD','PCB bring‑up','Sensors','Control'
+    ];
+    const projects = [
+      {
+        title: 'Twin‑Turbine RC Plane',
+        blurb: 'Fixed‑wing aircraft with two 2300KV brushless motors, FPV, telemetry, and custom power distribution. In‑progress flight tests.',
+        tags: ['Aeronautics','ESC/BLHeli‑S','LiPo','FPV','3S','ESP32'],
+        links: { github: '#', live: '#' }
+      },
+      {
+        title: 'Autonomous RC Car',
+        blurb: 'ESP32‑S3 + Raspberry Pi stack. Sensor fusion (ultrasonic/IMU), PWM via PCA9685, and lane following experiments.',
+        tags: ['ESP32‑S3','Raspberry Pi','PCA9685','Sensor Fusion'],
+        links: { github: '#', live: '#' }
+      },
+      {
+        title: 'Camera QA Tool',
+        blurb: 'Python desktop app (customtkinter) to evaluate sensor focus, exposure, and noise for a handheld medical device.',
+        tags: ['Python','OpenCV','GUI'],
+        links: { github: '#', live: '#' }
+      },
+      {
+        title: 'Smart Logistics Network Tycoon',
+        blurb: 'Idle game in C++ simulating an automated parcel network with upgrades, bottlenecks, and throughput KPIs.',
+        tags: ['C++','Simulation'],
+        links: { github: '#', live: '#' }
+      },
+      {
+        title: 'Pac‑Man Search & Heuristics',
+        blurb: 'Academic project implementing BFS/DFS/A*, admissible/consistent heuristics, and path planning visualisation.',
+        tags: ['Python','AI','Search'],
+        links: { github: '#', live: '#' }
+      },
+      {
+        title: 'Firewall on CORE Emulator',
+        blurb: 'Configured ICMP routing and firewall rules between R3 and internal/DMZ nodes with reproducible labs.',
+        tags: ['Networking','Linux','CORE'],
+        links: { github: '#', live: '#' }
+      }
+    ];
+
+    const xp = [
+      {
+        role: 'Software Engineer',
+        where: 'Medical Device Startup (Berlin)',
+        dates: '2022 — 2023',
+        bullets: [
+          'Brought up OV5640‑AF camera; built QA tooling for optics and sensor verification.',
+          'Designed USB/BLE protocols; improved firmware reliability and logging.'
+        ]
+      },
+      {
+        role: 'Embedded Engineer (Intern/Contract)',
+        where: 'Various Projects',
+        dates: '2019 — 2021',
+        bullets: [
+          'Prototyped sensor boards, motor drivers, and low‑power firmware.',
+          'Worked across I2C/SPI/UART, interrupts, RTOS tasks, and power management.'
+        ]
+      },
+      {
+        role: 'M.AI Candidate',
+        where: 'Monash University',
+        dates: '2024 — Present',
+        bullets: [
+          'Coursework: Heuristic Search, Neural Networks, Databases, Systems. Project‑based learning.'
+        ]
+      }
+    ];
+
+    function renderSkills() {
+      const wrap = document.getElementById('skills');
+      wrap.innerHTML = skills.map(s => `<span class="chip">${s}</span>`).join('');
+    }
+
+    function renderProjects() {
+      const wrap = document.getElementById('projectsGrid');
+      wrap.innerHTML = projects.map(p => `
+        <article class="card">
+          <h3>${p.title}</h3>
+          <p class="muted">${p.blurb}</p>
+          <div class="meta">${p.tags.map(t=>`<span class="chip">${t}</span>`).join('')}</div>
+          <div class="links">
+            ${p.links.github ? `<a class="btn" href="${p.links.github}" target="_blank" rel="noopener">GitHub</a>` : ''}
+            ${p.links.live ? `<a class="btn" href="${p.links.live}" target="_blank" rel="noopener">Demo</a>` : ''}
+          </div>
+        </article>`
+      ).join('');
+    }
+
+    function renderXP() {
+      const wrap = document.getElementById('xp');
+      wrap.innerHTML = xp.map(x => `
+        <article class="item">
+          <h3>${x.role} <span class="where">· ${x.where}</span></h3>
+          <div class="muted" style="margin:.25rem 0 .5rem">${x.dates}</div>
+          <ul style="margin:.25rem 0 0 1rem; padding:0 0 0 0;">
+            ${x.bullets.map(b=>`<li>${b}</li>`).join('')}
+          </ul>
+        </article>`
+      ).join('');
+    }
+
+    function initFooter() {
+      document.getElementById('year').textContent = new Date().getFullYear();
+      document.getElementById('updated').textContent = new Date().toLocaleDateString();
+    }
+
+    // Optionally compute years of experience dynamically from a start year
+    (function setYears(){
+      const start = 2019; // adjust to your first embedded project year
+      const years = Math.max(1, Math.floor((Date.now() - new Date(start,0,1)) / (1000*60*60*24*365)));
+      document.getElementById('kpiYears').textContent = years + '+';
+    })();
+
+    renderSkills();
+    renderProjects();
+    renderXP();
+    initFooter();
+  </script>
 </body>
 </html>
