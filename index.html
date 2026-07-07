@@ -1,14 +1,196 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Basic Page</title>
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Portfolio of Harit Krishan — AI master's student, embedded systems engineer, and robotics/software developer." />
+    <meta name="theme-color" content="#101828" />
+    <title>Harit Krishan | AI & Embedded Systems Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav container" aria-label="Main navigation">
+        <a class="brand" href="#top">HK</a>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact" class="nav-cta">Contact</a>
+        </div>
+      </nav>
+    </header>
 
-    <h1>Hello, World!</h1>
-    <p>Portfolio webpage coming soon ;)</p>
+    <main id="top">
+      <section class="hero section">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Master of Artificial Intelligence · Embedded Systems · Robotics</p>
+            <h1>Hi, I’m Harit Krishan. I build intelligent systems that connect software, hardware, and real-world data.</h1>
+            <p class="hero-text">
+              I’m an AI master’s student at Monash University with professional embedded engineering experience in Berlin. My work spans firmware, Python tooling, computer vision, reinforcement learning, robotics, and practical hardware prototyping.
+            </p>
+            <div class="hero-actions">
+              <a class="button primary" href="#projects">View projects</a>
+              <a class="button secondary" href="mailto:haritkrishan176@gmail.com">Email me</a>
+            </div>
+            <div class="hero-meta" aria-label="Highlights">
+              <span>WAM 87</span>
+              <span>GPA 3.750</span>
+              <span>2+ years embedded experience</span>
+              <span>Open to Germany & Australia</span>
+            </div>
+          </div>
+          <aside class="hero-card" aria-label="Profile snapshot">
+            <img class="profile-photo" src="assets/profile-placeholder.svg" alt="Professional headshot placeholder for Harit Krishan" />
+            <h2>Seeking graduate roles</h2>
+            <p>Embedded Systems · Robotics · AI/ML Engineering · Software Engineering</p>
+            <ul>
+              <li>Open to Berlin / Germany and Melbourne / Australia</li>
+              <li>M.Sc. Artificial Intelligence (AU)</li>
+              <li>B.Sc. Robotics & Intelligent Systems (DE)</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
 
-</body>
+      <section id="about" class="section about">
+        <div class="container two-column">
+          <div>
+            <p class="section-label">About</p>
+            <h2>Engineer with a robotics foundation and an AI focus.</h2>
+          </div>
+          <div class="content-block">
+            <p>
+              I started in robotics and embedded systems, then moved deeper into AI and machine learning. Before my master’s, I worked as an embedded engineer in Berlin on firmware, hardware bring-up, GUI tools, and prototyping for a medical IoT product.
+            </p>
+            <p>
+              I enjoy projects where code touches the physical world: sensors, microcontrollers, control systems, perception, and decision-making. I’m currently building a portfolio around applied AI, computer vision, multi-agent systems, and embedded hardware.
+            </p>
+            <p>
+              I am keeping my career options open across Australia and Germany, with a strong interest in Germany’s embedded systems, robotics, automotive, industrial automation, and applied AI ecosystem.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="section projects">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-label">Selected projects</p>
+            <h2>Practical work across AI, robotics, and software.</h2>
+          </div>
+          <div class="project-grid">
+            <article class="project-card">
+              <div class="project-topline">Computer Vision · PyTorch</div>
+              <h3>Semantic Segmentation with EfficientNet-style Backbone</h3>
+              <p>Built and evaluated a segmentation pipeline using PyTorch, convolutional encoder-decoder components, and validation analysis for computer vision coursework.</p>
+              <div class="tags"><span>PyTorch</span><span>CNNs</span><span>Segmentation</span></div>
+              <a class="text-link" href="pages/computer-vision.html">Open detailed page →</a>
+            </article>
+            <article class="project-card">
+              <div class="project-topline">Multi-Agent Systems · RL</div>
+              <h3>Multi-Agent Coordination in a Stochastic Grid World</h3>
+              <p>Designed a two-agent environment with dynamic hazards, reward shaping, Q-learning experiments, and evaluation metrics for coordination performance.</p>
+              <div class="tags"><span>Q-learning</span><span>Python</span><span>Simulation</span></div>
+              <a class="text-link" href="pages/multi-agent-systems.html">Open detailed page →</a>
+            </article>
+            <article class="project-card">
+              <div class="project-topline">Embedded Systems · Firmware</div>
+              <h3>Medical IoT Embedded Engineering</h3>
+              <p>Worked on firmware, hardware testing, PCB prototyping, Python tools, and manufacturing support for an embedded biotechnology product in Berlin.</p>
+              <div class="tags"><span>C</span><span>ESP-IDF</span><span>Python</span><span>PCB</span></div>
+              <a class="text-link" href="pages/medical-iot.html">Open detailed page →</a>
+            </article>
+            <article class="project-card">
+              <div class="project-topline">Robotics · Hardware</div>
+              <h3>Autonomous / RC Hardware Builds</h3>
+              <p>Built and debugged hardware subsystems involving motors, ESCs, LiPo power systems, servos, microcontrollers, FPV components, and embedded control logic.</p>
+              <div class="tags"><span>ESP32</span><span>Electronics</span><span>Control</span></div>
+              <a class="text-link" href="pages/robotics-hardware.html">Open detailed page →</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" class="section experience">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-label">Experience & education</p>
+            <h2>A technical path from robotics to applied AI.</h2>
+          </div>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-date">2025 – Present</div>
+              <div class="timeline-content">
+                <h3>M.Sc. Artificial Intelligence · Monash University</h3>
+                <p>Focused on machine learning, deep learning, computer vision, multi-agent systems, and practical AI engineering. Current academic standing: WAM 87, GPA 3.750.</p>
+                <a class="text-link" href="pages/monash-ai.html">Read more →</a>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date">Berlin, Germany</div>
+              <div class="timeline-content">
+                <h3>Embedded Engineer · Biotechnology / Medical IoT Startup</h3>
+                <p>Worked on embedded firmware, ESP-IDF development, hardware debugging, PCB prototyping, Python tooling, GUI support, and assembly/testing workflows.</p>
+                <a class="text-link" href="pages/medical-iot.html">Read more →</a>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date">2021</div>
+              <div class="timeline-content">
+                <h3>B.Sc. Robotics & Intelligent Systems</h3>
+                <p>Built a foundation in robotics, intelligent systems, software engineering, electronics, and systems thinking.</p>
+                <a class="text-link" href="pages/robotics-foundation.html">Read more →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" class="section skills">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-label">Skills</p>
+            <h2>Tools I use to build, train, debug, and deploy.</h2>
+          </div>
+          <div class="skill-grid">
+            <div class="skill-card"><h3>Languages</h3><p>Python, C, C++, JavaScript, SQL</p></div>
+            <div class="skill-card"><h3>AI / ML</h3><p>PyTorch, neural networks, CNNs, transformers, reinforcement learning, computer vision</p></div>
+            <div class="skill-card"><h3>Embedded</h3><p>ESP-IDF, ESP32, STM32 exposure, firmware debugging, sensors, motor control, soldering</p></div>
+            <div class="skill-card"><h3>Software</h3><p>Git, GitHub/GitLab, Linux, VS Code, notebooks, testing, documentation</p></div>
+            <div class="skill-card"><h3>Hardware</h3><p>PCB prototyping, Autodesk EAGLE, SMD/THT soldering, lab debugging, product assembly</p></div>
+            <div class="skill-card"><h3>Strengths</h3><p>System-level thinking, practical debugging, rapid learning, cross-functional collaboration</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section contact">
+        <div class="container contact-card">
+          <p class="section-label">Contact</p>
+          <h2>Let’s build intelligent systems.</h2>
+          <p>I’m open to graduate roles, internships, and technical conversations across embedded systems, robotics, AI/ML engineering, and software engineering.</p>
+          <div class="contact-actions">
+            <a class="button primary" href="mailto:haritkrishan176@gmail.com">haritkrishan176@gmail.com</a>
+            <a class="button secondary" href="https://www.linkedin.com/in/harit-krishan/" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a class="button secondary" href="https://github.com/robokrishan" target="_blank" rel="noreferrer">GitHub</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p>© <span id="year"></span> Harit Krishan</p>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
 </html>

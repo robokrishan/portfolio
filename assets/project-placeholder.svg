@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Project image placeholder</title>
+  <desc id="desc">A neutral placeholder for project photographs, screenshots, diagrams, or lab images.</desc>
+  <rect width="1200" height="760" rx="42" fill="#ffffff"/>
+  <rect x="34" y="34" width="1132" height="692" rx="32" fill="#f2f4f7" stroke="#d0d5dd" stroke-width="3" stroke-dasharray="18 16"/>
+  <circle cx="330" cy="294" r="86" fill="#dbeafe"/>
+  <path d="M194 578l216-246 142 158 92-100 354 188H194z" fill="#bfdbfe"/>
+  <text x="600" y="660" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="800" fill="#344054">Add photo, screenshot, diagram, or demo image</text>
+</svg>
