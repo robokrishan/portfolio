@@ -1,0 +1,7 @@
+'use client';
+import {useState} from 'react';
+import Link from 'next/link';
+import {projects,type Category} from '@/lib/portfolio';
+import {Artwork} from './Artwork';
+const filters: ('All'|Category)[]=['All','Embedded','Robotics','Artificial Intelligence','Hardware'];
+export default function ProjectGrid(){const [filter,setFilter]=useState<(typeof filters)[number]>('All');const visible=projects.filter(p=>filter==='All'||p.category===filter);return <><div className="filter-bar" aria-label="Filter projects">{filters.map(f=><button key={f} onClick={()=>setFilter(f)} aria-pressed={filter===f} className={filter===f?'selected':''}>{f}</button>)}</div><p className="sr-only" aria-live="polite">{visible.length} projects shown</p><div className="project-grid">{visible.map(p=><Link className="project-card" key={p.slug} href={`/projects/${p.slug}`}><div className="project-visual"><span className="project-number">PROJECT / {p.index}</span>{p.image?<img src={p.image} alt={p.imageAlt||p.title} loading="lazy"/>:<Artwork kind={p.visual}/>}<span className="project-category">{p.category}</span></div><div className="project-content"><div className="eyebrow muted">{p.subtitle}</div><h3>{p.title}</h3><p>{p.summary}</p><div className="tags">{p.tags.map(t=><span key={t}>{t}</span>)}</div><div className="project-bottom"><span>{p.state}</span><span className="project-link">Case study <span aria-hidden="true">↗</span></span></div></div></Link>)}</div></>}

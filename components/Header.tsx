@@ -1,0 +1,5 @@
+'use client';
+import {useState} from 'react';
+import Link from 'next/link';
+const links=[['About','about'],['Expertise','expertise'],['Projects','projects'],['Experience','experience']];
+export default function Header(){const [open,setOpen]=useState(false);return <header className="site-header"><div className="wrap nav"><Link href="/#top" className="brand" onClick={()=>setOpen(false)}><span className="brand-mark">HK<span>.</span></span><span className="brand-name">HARIT KRISHAN</span></Link><button className="menu-toggle" aria-expanded={open} aria-controls="main-nav" aria-label={open?'Close menu':'Open menu'} onClick={()=>setOpen(!open)}>{open?'✕':'☰'}</button><nav id="main-nav" aria-label="Main navigation" className={open?'nav-links open':'nav-links'}>{links.map(([label,id])=><Link key={id} href={`/#${id}`} onClick={()=>setOpen(false)}>{label}</Link>)}<Link className="nav-cta" href="/#contact" onClick={()=>setOpen(false)}>Contact <span aria-hidden="true">↗</span></Link></nav></div></header>}
