@@ -1,6 +1,7 @@
 import {profile,skills,experience,education} from '@/lib/portfolio';
 import {Artwork,Icon} from '@/components/Artwork';
 import ProjectGrid from '@/components/ProjectGrid';
+import Image from 'next/image';
 function SectionHeading({number,kicker,title,description}:{number:string;kicker:string;title:string;description?:string}){return <div className="section-heading"><div className="eyebrow"><span>{number} /</span> {kicker}</div><h2>{title}</h2>{description&&<p>{description}</p>}</div>}
 export default function Home(){return <main id="main"><section id="top" className="hero wrap"><div className="hero-copy"><div className="eyebrow hero-kicker"><span className="status-dot"/> {profile.availability||'EMBEDDED SYSTEMS / ROBOTICS / AI'}</div><p className="hero-name">Hi, I’m {profile.name}.</p><h1>{profile.tagline}<span>{profile.taglineAccent}</span></h1><p className="hero-description">{profile.intro}</p><div className="actions"><a className="button primary" href="#projects">Explore my work <span aria-hidden="true">↘</span></a><a className="button secondary" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>{profile.resume&&<a className="text-link" href={profile.resume} download>Download CV ↓</a>}</div></div><div className="hero-visual"><div className="technical-panel"><div className="panel-head"><span><i/> SYSTEMS / LAB</span><span>HK.01</span></div><div className="hero-art-wrap"><Artwork kind="drone" hero/><div className="diagram-label label-a">01 · SENSING</div><div className="diagram-label label-b">02 · CONTROL</div><div className="diagram-label label-c">03 · ACTUATION</div></div><div className="panel-foot"><span>CONCEPTUAL SYSTEM DIAGRAM</span><span>FIG. 01</span></div></div><div className="stack-strip"><span>HARDWARE</span><i/><span>FIRMWARE</span><i/><span>INTELLIGENCE</span></div></div></section><div className="stats-band"><div className="wrap stats"><div><strong>2.5<span> yrs</span></strong><p>Professional Engineering Experience</p></div><div><strong>2<span> degrees</span></strong><p>Robotics & artificial intelligence</p></div><div><strong>R&D<span> lead</span></strong><p>Hardware-led product development</p></div><div><strong>End-to-end</strong><p>From prototype to integration</p></div></div></div>
 <section id="about" className="section wrap"><div className="about-grid"><div><SectionHeading number="01" kicker="ABOUT ME" title="An engineer who builds across disciplines."/><p className="body-copy">My background in robotics, intelligent systems and artificial intelligence complements practical industry experience developing embedded software for medical devices. I enjoy solving problems at the boundary of software and hardware — where code must work reliably in the physical world.</p><p className="body-copy">Today, I work on robotics R&D and environmental sampling systems at Entropy Systems. I bring a systems-oriented approach to product development, from low-level firmware and electronics to perception, autonomy and validation.</p><div className="about-values"><span>01 / Build</span><span>02 / Debug</span><span>03 / Validate</span><span>04 / Iterate</span></div></div><aside className="profile-panel">{profile.photo?<img className="portrait" src={profile.photo} alt={profile.name}/>:<div className="profile-monogram" aria-hidden="true"><span>HK<span>.</span></span><small>ENGINEERING / R&D</small></div>}<div className="profile-detail"><span className="eyebrow">ENGINEER PROFILE</span><h3>{profile.name}</h3><p>{profile.role}</p><div className="profile-rule"/><span>Master of Artificial Intelligence</span><strong>Monash University · Distinction</strong></div></aside></div></section>
@@ -22,6 +23,24 @@ export default function Home(){return <main id="main"><section id="top" classNam
     </figcaption>
   </figure>
 )}
+
+
+{e.organisation === 'inne' && profile.inneTeamPhoto && (
+  <figure className="inne-experience-photo">
+    <Image
+      src={profile.inneTeamPhoto}
+      alt="The multidisciplinary team at inne"
+      width={1024}
+      height={695}
+      sizes="(max-width: 600px) 100vw, 500px"
+    />
+    <figcaption>
+      The team at inne — working across engineering,
+      science, design and product development.
+    </figcaption>
+  </figure>
+)}
+
 </article>)}</div></div><div><h3 className="column-label">Academic background</h3>{education.map(e=><article className="education-card" key={e.degree}><span className="eyebrow">{e.detail}</span><h3>{e.degree}</h3><p>{e.school}</p>
 
 {e.school === 'Monash University' && profile.graduationPhoto && (

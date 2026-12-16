@@ -3,6 +3,7 @@ import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {projects} from '@/lib/portfolio';
 import {Artwork} from '@/components/Artwork';
+import Image from 'next/image';
 type Props={params:Promise<{slug:string}>};
 export function generateStaticParams(){return projects.map(p=>({slug:p.slug}));}
 export async function generateMetadata({params}:Props):Promise<Metadata>{const {slug}=await params;const p=projects.find(p=>p.slug===slug);return p?{title:p.title,description:p.summary}:{title:'Project not found'};}
@@ -51,4 +52,66 @@ export default async function CaseStudy({params}:Props){const {slug}=await param
 
   </section>
 )}
+
+
+{p.galleryGroups && p.galleryGroups.length > 0 && (
+  <section className="grouped-case-gallery">
+    <p className="grouped-gallery-label">
+      04 / PROJECT GALLERY
+    </p>
+
+    {p.galleryGroups.map((group) => (
+      <div className="gallery-group" key={group.title}>
+
+        <h2>{group.title}</h2>
+
+        {group.description && (
+          <p className="gallery-group-description">
+            {group.description}
+          </p>
+        )}
+
+        <div
+          className={`grouped-gallery-grid columns-${group.columns}`}
+        >
+          {group.images.map((image) => (
+            <figure
+              className="grouped-gallery-item"
+              key={image.src}
+            >
+              <a
+                href={image.src}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="grouped-gallery-image"
+                style={{
+                  aspectRatio: group.aspectRatio || '4 / 3',
+                }}
+              >
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  fill
+                  sizes={
+                    group.columns === 1
+                      ? '(max-width: 768px) 100vw, 800px'
+                      : group.columns === 2
+                        ? '(max-width: 600px) 100vw, 50vw'
+                        : '(max-width: 600px) 100vw, 33vw'
+                  }
+                />
+              </a>
+
+              <figcaption>
+                {image.caption}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+
+      </div>
+    ))}
+  </section>
+)}
+
 <Link className="next-project" href={`/projects/${next.slug}`}><div><span className="eyebrow">NEXT PROJECT / {next.index}</span><h3>{next.title}</h3></div><span aria-hidden="true">↗</span></Link></main>}

@@ -11,6 +11,7 @@ export const profile = {
   photo: '/images/personal/enhanced-cv-pic.png',
   graduationPhoto: '/images/personal/enhanced-graduation.png',
   engineeringPhoto: '/images/personal/enhanced-engineering-portrait.png',
+  inneTeamPhoto: '/images/projects/inne/inne-team.jpg',
   availability: '', // Optional status, e.g. 'Open to engineering opportunities'
 };
 export const skills = [
@@ -28,6 +29,18 @@ export const education = [
   {degree:'BSc Robotics & Intelligent Systems',school:'Jacobs University Bremen (now Constructor University)',detail:'2021'},
 ];
 export type Category = 'Embedded' | 'Robotics' | 'Artificial Intelligence' | 'Hardware';
+
+export type ProjectGalleryGroup = {
+  title: string;
+  description?: string;
+  columns: 1 | 2 | 3;
+  aspectRatio?: string;
+  images: {
+    src: string;
+    alt: string;
+    caption: string;
+  }[];
+};
 
 export type Project = {
   slug: string;
@@ -64,6 +77,8 @@ export type Project = {
     label: string;
     url: string;
   }[];
+
+  galleryGroups?: ProjectGalleryGroup[];
 };
 export const projects: Project[] = [
   {slug:'environmental-sampling-drone',index:'01',title:'Autonomous Environmental Sampling Drone',subtitle:'Entropy Systems · Robotics R&D',category:'Robotics',state:'In development',visual: 'drone',
@@ -102,7 +117,88 @@ gallery: [
   },
 ],},
 
-  {slug:'medical-device-firmware',index:'02',title:'Handheld Medical Device Firmware',subtitle:'inne · Professional engineering',category:'Embedded',state:'Professional experience',visual:'reader',summary:'Embedded software, camera interfacing and verification tooling for a handheld hormone-testing reader.',tags:['C / C++','ESP32','Camera integration','Python'],challenge:'A compact connected medical product needs dependable coordination between embedded hardware, image acquisition, communications and verification tools.',approach:['Develop embedded software and integrate peripheral interfaces.','Work with camera acquisition and device-to-host communications.','Build Python-based tooling to support engineering and QA workflows.','Collaborate across hardware, software and design disciplines to investigate issues and improve integration.'],outcome:'Contributed to the development and verification of a real-world medical device. Proprietary source code, clinical claims and internal product metrics are not published here.'},
+  {slug:'medical-device-firmware',index:'02',title:'Handheld Medical Device Firmware',subtitle:'inne · Professional engineering',category:'Embedded',state:'Professional experience',visual:'reader',summary:'Embedded software, camera interfacing and verification tooling for a handheld hormone-testing reader.',tags:['C / C++','ESP32','Camera integration','Python'],challenge:'A compact connected medical product needs dependable coordination between embedded hardware, image acquisition, communications and verification tools.',approach:['Develop embedded software and integrate peripheral interfaces.','Work with camera acquisition and device-to-host communications.','Build Python-based tooling to support engineering and QA workflows.','Collaborate across hardware, software and design disciplines to investigate issues and improve integration.'],outcome:'Contributed to the development and verification of a real-world medical device. Proprietary source code, clinical claims and internal product metrics are not published here.',
+
+image: '/images/projects/inne/reader-photograph.png',
+imageAlt: 'Commercial inne minilab handheld reader',
+
+galleryGroups: [
+  {
+    title: 'Hardware development & validation.',
+    description:
+      'Embedded hardware prototyping, peripheral integration and debugging.',
+    columns: 3,
+    images: [
+      {
+        src: '/images/projects/inne/inne-circuit-prototype.png',
+        alt: 'Breadboard circuit prototype',
+        caption:
+          'Component-level circuit prototyping and sensor interfacing during hardware R&D.',
+      },
+      {
+        src: '/images/projects/inne/inne-stm32-integration.png',
+        alt: 'STM32 development board and logic analyser',
+        caption:
+          'STM32-based peripheral integration and signal debugging using logic analyser instrumentation.',
+      },
+      {
+        src: '/images/projects/inne/inne-embedded-development.png',
+        alt: 'Experimental embedded hardware development setup',
+        caption:
+          'Experimental embedded hardware setup for sensor integration and firmware development.',
+      },
+    ],
+  },
+  {
+    title: 'From engineering to product.',
+    description:
+      'The commercial hardware and its connected product ecosystem.',
+    columns: 2,
+    images: [
+      {
+        src: '/images/projects/inne/inne-reader-strip.webp',
+        alt: 'inne minilab reader with testing strip inserted',
+        caption:
+          'Commercial inne minilab reader with an inserted testing strip.',
+      },
+      {
+        src: '/images/projects/inne/inne-connected-system.webp',
+        alt: 'inne reader and companion mobile application',
+        caption:
+          'The connected product ecosystem comprising the embedded reader and companion mobile application.',
+      },
+      {
+        src: '/images/projects/inne/inne-compact-design.webp',
+        alt: 'Compact inne reader held in a hand',
+        caption:
+          'Compact handheld form factor designed for everyday use.',
+      },
+      {
+        src: '/images/projects/inne/inne-product-components.webp',
+        alt: 'inne reader, testing strip and packaging',
+        caption:
+          'Reader, disposable testing strip and associated product packaging.',
+      },
+    ],
+  },
+  {
+    title: 'Cross-functional collaboration.',
+    description:
+      'Working within a multidisciplinary product development team.',
+    columns: 1,
+    aspectRatio: '1024 / 695',
+    images: [
+      {
+        src: profile.inneTeamPhoto,
+        alt: 'The inne team',
+        caption:
+          'The multidisciplinary team at inne, bringing together engineering, science, design and product development.',
+      },
+    ],
+  },
+],
+
+  },
   {slug:'safely-ai',index:'03',title:'Safely AI — Workplace Safety',subtitle:'Monash · Industry experience project',category:'Artificial Intelligence',state:'Academic project',visual:'vision',summary:'An AI-assisted warehouse safety platform connecting visual hazard detection, risk intelligence and event review workflows.',tags:['Computer vision','Roboflow','Node.js','PostgreSQL','Vue'],challenge:'Warehouse safety managers need a practical way to review visual safety events, contextualise risks and turn observations into actionable decisions.',approach:['Collaborate on a team-built system connecting object detection with a web dashboard.','Integrate hazard assessment, risk intelligence and event-review workflows.','Combine image-based evidence with contextual weather information where relevant.','Support iterative product development and stakeholder feedback across multiple releases.'],outcome:'Delivered a team prototype spanning AI-assisted hazard assessment, event management and reporting workflows. This was an academic industry experience project, not a certified safety system.'},
   {slug:'multi-agent-planning',index:'04',title:'Multi-Agent Path Planning',subtitle:'Monash · Planning & automated reasoning',category:'Artificial Intelligence',state:'Academic project',visual:'planning',summary:'Time-aware path planning for multiple rail agents, with collision avoidance, reservations and replanning under disruptions.',tags:['Python','A*','MAPF','Reservation tables'],challenge:'Multiple agents must share a constrained rail network while respecting movement conflicts, deadlines and unexpected malfunctions.',approach:['Implement A* for single-agent route planning.','Extend search into the time dimension with a reservation table for conflict avoidance.','Prioritise agents using deadline slack to improve scheduling.','Explore replanning when agents encounter unexpected malfunctions.'],outcome:'Implemented and evaluated planning algorithms on simulated rail scenarios, with deadline and collision constraints. Performance varied across scenario difficulty.'},
   {slug:'board-level-rework',index:'05',title:'Board-Level Diagnostics & Rework',subtitle:'Independent engineering practice',category:'Hardware',state:'Hands-on practice',visual:'board',summary:'Practical electronics diagnostics, board-level fault investigation and advanced soldering and rework techniques.',tags:['BGA rework','SMD soldering','Boardview','Diagnostics'],challenge:'Board-level faults require disciplined measurement, component identification and controlled rework rather than simply replacing complete assemblies.',approach:['Inspect circuits and use schematics or boardviews where available.','Investigate power rails, connectivity and suspected component faults.','Perform controlled SMD and BGA rework, including memory-component replacement practice.','Validate repairs and document observed behaviour before and after intervention.'],outcome:'Developing hands-on board repair and diagnostic capabilities through independent projects.'},
