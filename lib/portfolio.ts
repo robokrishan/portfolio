@@ -8,7 +8,9 @@ export const profile = {
   github: '', // Full public GitHub URL
   resume: '', // Set to '/resume.pdf' after adding a public CV
   website: '', // Full HTTPS portfolio URL, no trailing slash
-  photo: '', // e.g. '/images/portrait.jpg'
+  photo: '/images/personal/enhanced-cv-pic.png',
+  graduationPhoto: '/images/personal/enhanced-graduation.png',
+  engineeringPhoto: '/images/personal/enhanced-engineering-portrait.png',
   availability: '', // Optional status, e.g. 'Open to engineering opportunities'
 };
 export const skills = [

@@ -6,5 +6,31 @@ export default function Home(){return <main id="main"><section id="top" classNam
 <section id="about" className="section wrap"><div className="about-grid"><div><SectionHeading number="01" kicker="ABOUT ME" title="An engineer who builds across disciplines."/><p className="body-copy">My background in robotics, intelligent systems and artificial intelligence complements practical industry experience developing embedded software for medical devices. I enjoy solving problems at the boundary of software and hardware — where code must work reliably in the physical world.</p><p className="body-copy">Today, I work on robotics R&D and environmental sampling systems at Entropy Systems. I bring a systems-oriented approach to product development, from low-level firmware and electronics to perception, autonomy and validation.</p><div className="about-values"><span>01 / Build</span><span>02 / Debug</span><span>03 / Validate</span><span>04 / Iterate</span></div></div><aside className="profile-panel">{profile.photo?<img className="portrait" src={profile.photo} alt={profile.name}/>:<div className="profile-monogram" aria-hidden="true"><span>HK<span>.</span></span><small>ENGINEERING / R&D</small></div>}<div className="profile-detail"><span className="eyebrow">ENGINEER PROFILE</span><h3>{profile.name}</h3><p>{profile.role}</p><div className="profile-rule"/><span>Master of Artificial Intelligence</span><strong>Monash University · Distinction</strong></div></aside></div></section>
 <section id="expertise" className="section expertise-section"><div className="wrap"><SectionHeading number="02" kicker="TECHNICAL EXPERTISE" title="A multidisciplinary engineering toolkit." description="Capabilities spanning the entire device development lifecycle."/><div className="skills-grid">{skills.map((s,i)=><article className="skill-card" key={s.id}><div className="skill-top"><span className="skill-icon"><Icon name={s.id}/></span><span className="eyebrow muted">0{i+1}</span></div><h3>{s.title}</h3><p>{s.description}</p><div className="tags">{s.tags.map(t=><span key={t}>{t}</span>)}</div></article>)}</div></div></section>
 <section id="projects" className="section wrap"><SectionHeading number="03" kicker="SELECTED WORK" title="Engineering in practice." description="Professional work, active R&D and technical projects across embedded systems, robotics and AI."/><ProjectGrid/></section>
-<section id="experience" className="section experience-section"><div className="wrap"><SectionHeading number="04" kicker="CAREER & EDUCATION" title="Experience that connects theory with practice."/><div className="experience-grid"><div><h3 className="column-label">Professional experience</h3><div className="timeline">{experience.map(e=><article className="timeline-item" key={e.organisation}><span className="eyebrow">{e.period} / {e.type}</span><h3>{e.title}</h3><h4>{e.organisation}</h4><p>{e.description}</p></article>)}</div></div><div><h3 className="column-label">Academic background</h3>{education.map(e=><article className="education-card" key={e.degree}><span className="eyebrow">{e.detail}</span><h3>{e.degree}</h3><p>{e.school}</p></article>)}</div></div></div></section>
+<section id="experience" className="section experience-section"><div className="wrap"><SectionHeading number="04" kicker="CAREER & EDUCATION" title="Experience that connects theory with practice."/><div className="experience-grid"><div><h3 className="column-label">Professional experience</h3><div className="timeline">{experience.map(e=><article className="timeline-item" key={e.organisation}><span className="eyebrow">{e.period} / {e.type}</span><h3>{e.title}</h3><h4>{e.organisation}</h4>
+<p>{e.description}</p>
+
+{e.organisation === 'Entropy Systems' && profile.engineeringPhoto && (
+  <figure className="experience-photo">
+    <img
+      src={profile.engineeringPhoto}
+      alt="Harit Krishan preparing the environmental sampling drone"
+      loading="lazy"
+    />
+    <figcaption>
+      Preparing the prototype for demonstration 
+      at the Monash Chancellery.
+    </figcaption>
+  </figure>
+)}
+</article>)}</div></div><div><h3 className="column-label">Academic background</h3>{education.map(e=><article className="education-card" key={e.degree}><span className="eyebrow">{e.detail}</span><h3>{e.degree}</h3><p>{e.school}</p>
+
+{e.school === 'Monash University' && profile.graduationPhoto && (
+  <figure className="education-photo">
+    <img
+      src={profile.graduationPhoto}
+      alt="Harit Krishan at his Monash University graduation"
+      loading="lazy"
+    />
+  </figure>
+)}</article>)}</div></div></div></section>
 <section id="contact" className="section wrap"><div className="contact-panel"><div><div className="eyebrow">05 / CONTACT</div><h2>Let’s build something<br/> that matters.</h2><p>Interested in embedded engineering, robotics, intelligent devices or technical collaboration? I’d like to hear from you.</p></div><div className="contact-actions">{profile.email&&<a className="button primary" href={`mailto:${profile.email}`}>Email me ↗</a>}{profile.linkedin&&<a className="button secondary" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>}{profile.github&&<a className="button secondary" href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a>}{profile.resume&&<a className="button secondary" href={profile.resume} download>Download CV ↓</a>}{!profile.email&&!profile.linkedin&&!profile.github&&<p className="contact-note">Contact details coming soon.</p>}</div></div></section></main>}
