@@ -114,4 +114,44 @@ export default async function CaseStudy({params}:Props){const {slug}=await param
   </section>
 )}
 
+{p.links && p.links.length > 0 && (
+  <section className="project-press">
+    <div className="press-section-label">
+      EXTERNAL PRESS COVERAGE
+    </div>
+
+    <h2>In the media.</h2>
+
+    <p className="press-description">
+      Independent media coverage of the company and its technology.
+    </p>
+
+    <div className="press-links">
+      {p.links.map((link) => (
+        <a
+          key={link.url}
+          href={link.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="press-card"
+        >
+          <div className="press-card-content">
+            <span className="press-source">
+              EXTERNAL ARTICLE
+            </span>
+
+            <h3>{link.label}</h3>
+
+            <span className="press-read-more">
+              Read the original article
+            </span>
+          </div>
+
+          <span className="press-arrow">↗</span>
+        </a>
+      ))}
+    </div>
+  </section>
+)}
+
 <Link className="next-project" href={`/projects/${next.slug}`}><div><span className="eyebrow">NEXT PROJECT / {next.index}</span><h3>{next.title}</h3></div><span aria-hidden="true">↗</span></Link></main>}

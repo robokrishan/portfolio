@@ -198,6 +198,13 @@ galleryGroups: [
   },
 ],
 
+links: [
+  {
+    label: 'Startbase — inne receives US$10 million in funding',
+    url: 'https://www.startbase.com/news/inne-erhaelt-zehn-millionen-us-dollar/',
+  },
+],
+
   },
   {slug:'safely-ai',index:'03',title:'Safely AI — Workplace Safety',subtitle:'Monash · Industry experience project',category:'Artificial Intelligence',state:'Academic project',visual:'vision',summary:'An AI-assisted warehouse safety platform connecting visual hazard detection, risk intelligence and event review workflows.',tags:['Computer vision','Roboflow','Node.js','PostgreSQL','Vue'],challenge:'Warehouse safety managers need a practical way to review visual safety events, contextualise risks and turn observations into actionable decisions.',approach:['Collaborate on a team-built system connecting object detection with a web dashboard.','Integrate hazard assessment, risk intelligence and event-review workflows.','Combine image-based evidence with contextual weather information where relevant.','Support iterative product development and stakeholder feedback across multiple releases.'],outcome:'Delivered a team prototype spanning AI-assisted hazard assessment, event management and reporting workflows. This was an academic industry experience project, not a certified safety system.'},
   {slug:'multi-agent-planning',index:'04',title:'Multi-Agent Path Planning',subtitle:'Monash · Planning & automated reasoning',category:'Artificial Intelligence',state:'Academic project',visual:'planning',summary:'Time-aware path planning for multiple rail agents, with collision avoidance, reservations and replanning under disruptions.',tags:['Python','A*','MAPF','Reservation tables'],challenge:'Multiple agents must share a constrained rail network while respecting movement conflicts, deadlines and unexpected malfunctions.',approach:['Implement A* for single-agent route planning.','Extend search into the time dimension with a reservation table for conflict avoidance.','Prioritise agents using deadline slack to improve scheduling.','Explore replanning when agents encounter unexpected malfunctions.'],outcome:'Implemented and evaluated planning algorithms on simulated rail scenarios, with deadline and collision constraints. Performance varied across scenario difficulty.'},

@@ -418,3 +418,112 @@
     padding: 12px 14px;
   }
 }
+
+/* ========================================
+   EXTERNAL PRESS COVERAGE
+   ======================================== */
+
+.project-press {
+  margin-top: 64px;
+  margin-bottom: 64px;
+  padding-top: 40px;
+  border-top: 1px solid #263444;
+}
+
+.press-section-label {
+  font-family: monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #7eb3ff;
+  margin-bottom: 16px;
+}
+
+.project-press h2 {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  letter-spacing: -0.04em;
+  margin-bottom: 12px;
+}
+
+.press-description {
+  color: #9aafc8;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.press-links {
+  display: grid;
+  gap: 16px;
+}
+
+.press-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px;
+  background: #111b28;
+  border: 1px solid #2a3a4d;
+  border-radius: 10px;
+  text-decoration: none;
+  color: inherit;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.press-card:hover {
+  border-color: #7eb3ff;
+  background: #162438;
+  transform: translateY(-2px);
+}
+
+.press-card-content {
+  min-width: 0;
+}
+
+.press-source {
+  display: block;
+  font-family: monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: #7eb3ff;
+  margin-bottom: 12px;
+}
+
+.press-card h3 {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+
+.press-read-more {
+  font-size: 0.85rem;
+  color: #7eb3ff;
+}
+
+.press-arrow {
+  font-size: 1.5rem;
+  color: #7eb3ff;
+  flex-shrink: 0;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+  .project-press {
+    margin-top: 40px;
+    margin-bottom: 40px;
+    padding-top: 28px;
+  }
+
+  .press-card {
+    padding: 20px;
+    gap: 16px;
+  }
+
+  .press-card h3 {
+    font-size: 1.1rem;
+  }
+}
