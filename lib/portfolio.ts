@@ -3,16 +3,16 @@ export const profile = {
   name: 'Harit Krishan', initials: 'HK', role: 'Embedded Systems & Robotics Engineer',
   tagline: 'Engineering intelligent systems.', taglineAccent: 'From silicon to software.',
   intro: 'I build intelligent physical products at the intersection of embedded systems, robotics and artificial intelligence — bridging hardware, firmware and real-world applications.',
-  email: '', // Professional email
-  linkedin: '', // Full public LinkedIn URL
-  github: '', // Full public GitHub URL
-  resume: '', // Set to '/resume.pdf' after adding a public CV
-  website: '', // Full HTTPS portfolio URL, no trailing slash
+  email: 'haritkrishan176@gmail.com', // Professional email
+  linkedin: 'https://www.linkedin.com/in/harit-krishan', // Full public LinkedIn URL
+  github: 'https://github.com/robokrishan', // Full public GitHub URL
+  resume: '/documents/Harit_Krishan_CV.pdf', // Set to '/resume.pdf' after adding a public CV
+  website: 'https://haritkrishan.com', // Full HTTPS portfolio URL, no trailing slash
   photo: '/images/personal/enhanced-cv-pic.png',
   graduationPhoto: '/images/personal/enhanced-graduation.png',
   engineeringPhoto: '/images/personal/enhanced-engineering-portrait.png',
   inneTeamPhoto: '/images/projects/inne/inne-team.jpg',
-  availability: '', // Optional status, e.g. 'Open to engineering opportunities'
+  availability: 'Open to embedded systems, firmware, electronics and robotics engineering opportunities', // Optional status, e.g. 'Open to engineering opportunities'
 };
 export const skills = [
   {id:'chip',title:'Embedded & firmware',description:'Reliable software close to the hardware.',tags:['C / C++','ESP32 / ESP-IDF','STM32','FreeRTOS','UART','I²C','SPI','BLE / Wi-Fi']},
