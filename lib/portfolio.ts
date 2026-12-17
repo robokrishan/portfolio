@@ -12,7 +12,7 @@ export const profile = {
   graduationPhoto: '/images/personal/enhanced-graduation.png',
   engineeringPhoto: '/images/personal/enhanced-engineering-portrait.png',
   inneTeamPhoto: '/images/projects/inne/inne-team.jpg',
-  availability: 'Open to embedded systems, firmware, electronics and robotics engineering opportunities', // Optional status, e.g. 'Open to engineering opportunities'
+  availability: 'Open to embedded systems and robotics engineering opportunities', // Optional status, e.g. 'Open to engineering opportunities'
 };
 export const skills = [
   {id:'chip',title:'Embedded & firmware',description:'Reliable software close to the hardware.',tags:['C / C++','ESP32 / ESP-IDF','STM32','FreeRTOS','UART','I²C','SPI','BLE / Wi-Fi']},
