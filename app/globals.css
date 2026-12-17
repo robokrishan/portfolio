@@ -527,3 +527,36 @@
     font-size: 1.1rem;
   }
 }
+
+/* ========================================
+   HERO ENGINEERING ARTWORK
+   ======================================== */
+
+.hero-engineering-artwork {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #092439;
+}
+/* ========================================
+   HERO ENGINEERING ILLUSTRATION
+   ======================================== */
+
+.hero-art-wrap.hero-art-wrap--image {
+  position: relative;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #092439;
+}
+
+.hero-engineering-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
