@@ -206,6 +206,81 @@ links: [
 ],
 
   },
-  {slug:'safely-ai',index:'03',title:'Safely AI — Workplace Safety',subtitle:'Monash · Industry experience project',category:'Artificial Intelligence',state:'Academic project',visual:'vision',summary:'An AI-assisted warehouse safety platform connecting visual hazard detection, risk intelligence and event review workflows.',tags:['Computer vision','Roboflow','Node.js','PostgreSQL','Vue'],challenge:'Warehouse safety managers need a practical way to review visual safety events, contextualise risks and turn observations into actionable decisions.',approach:['Collaborate on a team-built system connecting object detection with a web dashboard.','Integrate hazard assessment, risk intelligence and event-review workflows.','Combine image-based evidence with contextual weather information where relevant.','Support iterative product development and stakeholder feedback across multiple releases.'],outcome:'Delivered a team prototype spanning AI-assisted hazard assessment, event management and reporting workflows. This was an academic industry experience project, not a certified safety system.'},
+  {slug:'safely-ai',index:'03',title:'Safely AI — Workplace Safety',subtitle:'Monash · Industry experience project',category:'Artificial Intelligence',state:'Academic project',visual:'vision',summary:'An AI-assisted warehouse safety platform connecting visual hazard detection, risk intelligence and event review workflows.',tags:['Computer vision','Roboflow','Node.js','PostgreSQL','Vue'],challenge:'Warehouse safety managers need a practical way to review visual safety events, contextualise risks and turn observations into actionable decisions.',approach:['Collaborate on a team-built system connecting object detection with a web dashboard.','Integrate hazard assessment, risk intelligence and event-review workflows.','Combine image-based evidence with contextual weather information where relevant.','Support iterative product development and stakeholder feedback across multiple releases.'],outcome:'Delivered a team prototype spanning AI-assisted hazard assessment, event management and reporting workflows. This was an academic industry experience project, not a certified safety system.',
+    image: '/images/projects/safely-ai/safely-ai-dashboard.png',
+imageAlt: 'Safely AI workplace safety monitoring dashboard',
+
+galleryGroups: [
+  {
+    title: 'System architecture.',
+    description:
+      'End-to-end integration of computer vision, backend services, data persistence and external data sources.',
+    columns: 1,
+    aspectRatio: '16 / 9',
+    images: [
+      {
+        src: '/images/projects/safely-ai/safely-ai-architecture.png',
+        alt: 'High-level Safely AI system architecture diagram',
+        caption:
+          'System architecture integrating a Vue 3 frontend, Node.js and TypeScript backend, Roboflow inference API, PostgreSQL database and external weather data.',
+      },
+    ],
+  },
+  {
+    title: 'Applied AI & hazard detection.',
+    description:
+      'Computer vision and spatial reasoning applied to workplace hazard identification and risk classification.',
+    columns: 2,
+    aspectRatio: '16 / 9',
+    images: [
+      {
+        src: '/images/projects/safely-ai/safely-ai-hazard-detection.png',
+        alt: 'Annotated forklift and pedestrian proximity detection',
+        caption:
+          'Computer vision output showing detected objects, bounding-box annotations, confidence scores and proximity-based hazard classification.',
+      },
+      {
+        src: '/images/projects/safely-ai/safely-ai-detection-capabilities.png',
+        alt: 'Safely AI hazard detection capabilities and classification methodology',
+        caption:
+          'Hazard detection capabilities and classification logic, including forklift–pedestrian proximity, PPE non-compliance and other workplace safety risks.',
+      },
+    ],
+  },
+  {
+    title: 'From detection to actionable intelligence.',
+    description:
+      'Transforming computer vision outputs into meaningful safety insights, structured event records and decision-support tools.',
+    columns: 2,
+    aspectRatio: '16 / 9',
+    images: [
+      {
+        src: '/images/projects/safely-ai/safely-ai-risk-intelligence.png',
+        alt: 'Risk Intelligence dashboard with hazard analytics and weather data',
+        caption:
+          'Risk Intelligence dashboard combining historical hazard trends, location-based risk analysis, hazard categories and weather-related operational risks.',
+      },
+      {
+        src: '/images/projects/safely-ai/safely-ai-events.png',
+        alt: 'Safely AI Events Register with filtering and review status',
+        caption:
+          'Centralised event management supporting hazard categorisation, severity classification, filtering and human review workflows.',
+      },
+      {
+        src: '/images/projects/safely-ai/safely-ai-recommendations.png',
+        alt: 'Safety control review recommendations dashboard',
+        caption:
+          'Evidence-based safety recommendations derived from recurring hazard patterns, with supporting events and human review outcomes.',
+      },
+      {
+        src: '/images/projects/safely-ai/safely-ai-incident-report.png',
+        alt: 'Incident reporting workflow with approval and audit history',
+        caption:
+          'Structured WorkSafe incident report preparation, incorporating human approval, document export and an auditable amendment history.',
+      },
+    ],
+  },
+],
+  },
   {slug:'board-level-rework',index:'04',title:'Board-Level Diagnostics & Rework',subtitle:'Independent engineering practice',category:'Hardware',state:'Hands-on practice',visual:'board',summary:'Practical electronics diagnostics, board-level fault investigation and advanced soldering and rework techniques.',tags:['BGA rework','SMD soldering','Boardview','Diagnostics'],challenge:'Board-level faults require disciplined measurement, component identification and controlled rework rather than simply replacing complete assemblies.',approach:['Inspect circuits and use schematics or boardviews where available.','Investigate power rails, connectivity and suspected component faults.','Perform controlled SMD and BGA rework, including memory-component replacement practice.','Validate repairs and document observed behaviour before and after intervention.'],outcome:'Developing hands-on board repair and diagnostic capabilities through independent projects.'},
 ];
